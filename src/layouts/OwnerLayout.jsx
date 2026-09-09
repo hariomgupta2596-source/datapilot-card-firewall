@@ -1,13 +1,7 @@
-import { Outlet } from 'react-router-dom';
-import ThemeToggle from '@/components/ThemeToggle';
-
-export default function PublicLayout() {
-  return (
-    <div className="min-h-svh bg-background relative">
-      <div className="absolute top-4 right-4">
-        <ThemeToggle />
-      </div>
-      <Outlet />
-    </div>
-  );
-}
+import {Link,NavLink,Outlet} from 'react-router-dom';
+import {useOwnerLayoutData} from '@/hooks/useOwnerLayoutData';
+import UserMenu from '@/components/UserMenu';
+import ApperIcon from '@/components/ApperIcon';
+import {APP_CONFIG} from '@/config/app.config';
+import {ErrorBoundary} from '@/components/ui/error-boundary';
+export default function OwnerLayout(){const{user,logout,homeRoute,navItems,navGroups,initials,displayName,counts}=useOwnerLayoutData();const groups=navGroups.length?navGroups:[{label:null,items:navItems}];return <div className="min-h-screen bg-background text-foreground md:grid md:grid-cols-[15rem_1fr]"><aside className="hidden border-r border-border bg-sidebar md:flex md:flex-col"><Link to={homeRoute} className="flex h-20 items-center gap-3 border-b border-sidebar-border px-5 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground"><ApperIcon name={APP_CONFIG.icon} size={20}/></span><span><span className="block font-heading text-xl">{APP_CONFIG.name}</span><span className="text-xs text-muted-foreground">Analyst workspace</span></span></Link><nav className="flex-1 space-y-6 p-4">{groups.map((g,i)=><div key={g.label??`group-${i}`}>{g.label&&<p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[.16em] text-muted-foreground">{g.label}</p>}<ul className="space-y-1">{g.items.map(item=><li key={item.to}><NavLink to={item.to} className={({isActive})=>`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring ${isActive?'bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary hover:text-sidebar-primary-foreground':'text-sidebar-foreground'}`}><ApperIcon name={item.icon} size={17}/><span>{item.label}</span>{counts[item.to]!=null&&<span className="ml-auto rounded-full bg-sidebar-accent px-2 py-0.5 text-xs text-sidebar-accent-foreground">{counts[item.to]}</span>}</NavLink></li>)}</ul></div>)}</nav><div className="border-t border-sidebar-border p-3"><UserMenu user={user} initials={initials} displayName={displayName} logout={logout}/></div></aside><div className="min-w-0"><header className="sticky top-0 z-[45] flex h-[3.75rem] items-center justify-between border-b border-border bg-background/95 px-4 md:hidden"><Link to={homeRoute} className="font-heading text-lg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{APP_CONFIG.name}</Link><UserMenu user={user} initials={initials} displayName={displayName} logout={logout}/></header><main><ErrorBoundary><Outlet/></ErrorBoundary></main></div></div>}
