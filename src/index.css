@@ -90,3 +90,46 @@
 ::-webkit-scrollbar-track { background: var(--muted); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--ring); }
+
+@layer utilities {
+  .perspective-1200 {
+    perspective: var(--perspective);
+  }
+  .perspective-800 {
+    perspective: var(--perspective-small);
+  }
+  .transform-gpu-3d {
+    transform-style: preserve-3d;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  .rotate-x-5 {
+    transform: rotateX(5deg);
+  }
+  .rotate-y-5 {
+    transform: rotateY(5deg);
+  }
+  .rotate-x-minus-2 {
+    transform: rotateX(-2deg);
+  }
+  .rotate-y-minus-2 {
+    transform: rotateY(-2deg);
+  }
+  .translate-z-20 {
+    transform: translateZ(20px);
+  }
+  .translate-z-40 {
+    transform: translateZ(40px);
+  }
+  .translate-z-60 {
+    transform: translateZ(60px);
+  }
+  .card-3d-hover:hover {
+    transform: rotateX(3deg) rotateY(-3deg) translateZ(20px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+  }
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.320, 1), box-shadow 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  }
+}
