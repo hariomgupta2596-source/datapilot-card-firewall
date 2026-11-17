@@ -1,0 +1,84 @@
+.responsive-workspace main {
+  overflow-wrap: anywhere;
+}
+
+.responsive-workspace main :is(.grid, .flex) > *,
+.responsive-workspace main [data-slot="card"],
+.responsive-workspace main .truncate {
+  min-width: 0;
+}
+
+.responsive-workspace main .flex > .truncate {
+  flex: 1;
+}
+
+.responsive-workspace main .flex > svg,
+.responsive-workspace main [data-slot="badge"] {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .responsive-workspace main > div {
+    padding: 1rem;
+  }
+
+  .responsive-workspace main h1 {
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+
+  .responsive-workspace main h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .responsive-workspace main .perspective-1200 {
+    perspective: none;
+  }
+
+  .responsive-workspace main .perspective-1200 [style*="transform"] {
+    transform: none !important;
+    scale: none !important;
+  }
+
+  .responsive-workspace main input + .flex {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .responsive-workspace main input + .flex button {
+    min-height: 2.75rem;
+  }
+
+  .responsive-workspace main [data-slot="card-header"].flex {
+    flex-wrap: wrap;
+  }
+
+  .responsive-workspace main [data-slot="card-header"].flex > div {
+    flex: 1 1 12rem;
+  }
+
+  .responsive-workspace main input[type="file"] {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .responsive-workspace .mobile-user-menu button {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .responsive-workspace .mobile-user-menu button > span:nth-child(2),
+  .responsive-workspace .mobile-user-menu button > svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .responsive-workspace main .perspective-1200 [style*="transform"] {
+    transform: none !important;
+    scale: none !important;
+    transition: none;
+  }
+}
