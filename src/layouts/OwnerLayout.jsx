@@ -1,13 +1,18 @@
+import {useState} from 'react';
 import {Link,NavLink,Outlet} from 'react-router-dom';
 import {useOwnerLayoutData} from '@/hooks/useOwnerLayoutData';
 import UserMenu from '@/components/UserMenu';
 import ApperIcon from '@/components/ApperIcon';
 import {APP_CONFIG} from '@/config/app.config';
 import {ErrorBoundary} from '@/components/ui/error-boundary';
+import {Button} from '@/components/ui/button';
+import {Sheet,SheetContent,SheetHeader,SheetTitle,SheetDescription,SheetTrigger} from '@/components/ui/sheet';
+import {Tooltip,TooltipContent,TooltipTrigger} from '@/components/ui/tooltip';
 import './owner-responsive.css';
 
 export default function OwnerLayout() {
   const {user,logout,homeRoute,navItems,navGroups,initials,displayName,counts} = useOwnerLayoutData();
+  const [menuOpen,setMenuOpen] = useState(false);
   const groups = navGroups.length ? navGroups : [{label:null,items:navItems}];
   return <div className="responsive-workspace min-h-screen bg-background text-foreground md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
     <aside className="hidden border-r border-border bg-sidebar md:flex md:flex-col">
@@ -26,17 +31,37 @@ export default function OwnerLayout() {
     <div className="min-w-0">
       <header className="sticky top-0 z-[45] border-b border-border bg-background/95 md:hidden">
         <div className="flex h-[3.75rem] min-w-0 items-center justify-between gap-3 px-4">
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-11 w-11 shrink-0 transition-colors duration-(--transition-fast) active:scale-[0.98]" aria-label="Open navigation menu"><ApperIcon name="Menu" size={22}/></Button>
+                </SheetTrigger>
+              </TooltipTrigger>
+              <TooltipContent>Open navigation menu</TooltipContent>
+            </Tooltip>
+            <SheetContent side="left" className="flex flex-col bg-sidebar text-sidebar-foreground">
+              <SheetHeader className="shrink-0 border-b border-sidebar-border p-4">
+                <SheetTitle className="font-heading">{APP_CONFIG.name}</SheetTitle>
+                <SheetDescription>Analyst workspace</SheetDescription>
+              </SheetHeader>
+              <div className="flex-1 overflow-y-auto p-4">
+                <nav aria-label="Mobile workspace" className="space-y-6">{groups.map((g,i)=><div key={g.label??`mobile-group-${i}`}>
+                  {g.label&&<p className="mb-2 px-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">{g.label}</p>}
+                  <ul className="space-y-1">{g.items.map(item=><li key={item.to}>
+                    <NavLink to={item.to} onClick={()=>setMenuOpen(false)} className={({isActive})=>`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-(--transition-fast) active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring ${isActive?'bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90':'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'}`}>
+                      <ApperIcon name={item.icon} size={17}/><span className="min-w-0 flex-1 truncate">{item.label}</span>
+                      {counts[item.to]!=null&&<span className="shrink-0 text-xs tabular-nums">{counts[item.to]}</span>}
+                    </NavLink>
+                  </li>)}</ul>
+                </div>)}</nav>
+              </div>
+            </SheetContent>
+          </Sheet>
           <Link to={homeRoute} className="min-w-0 truncate font-heading text-lg transition-colors duration-(--transition-fast) hover:text-primary active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{APP_CONFIG.name}</Link>
           <div className="mobile-user-menu w-10 shrink-0 sm:w-52"><UserMenu user={user} initials={initials} displayName={displayName} logout={logout}/></div>
         </div>
-        <nav aria-label="Mobile workspace" className="overflow-x-auto px-4 py-2">
-          <ul className="flex w-max min-w-full gap-2">{groups.flatMap(g=>g.items).map(item=><li key={item.to} className="shrink-0">
-            <NavLink to={item.to} className={({isActive})=>`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-(--transition-fast) active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive?'bg-primary text-primary-foreground hover:bg-primary/90':'text-foreground hover:bg-accent hover:text-accent-foreground'}`}>
-              <ApperIcon name={item.icon} size={16}/>{item.label}
-              {counts[item.to]!=null&&<span className="text-xs tabular-nums">{counts[item.to]}</span>}
-            </NavLink>
-          </li>)}</ul>
-        </nav>
+
       </header>
       <main className="min-w-0"><ErrorBoundary><Outlet/></ErrorBoundary></main>
     </div>
