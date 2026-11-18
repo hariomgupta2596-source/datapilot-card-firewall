@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {Link,NavLink,Outlet} from 'react-router-dom';
+import {Link,NavLink,Outlet,useLocation} from 'react-router-dom';
 import {useOwnerLayoutData} from '@/hooks/useOwnerLayoutData';
 import UserMenu from '@/components/UserMenu';
 import ApperIcon from '@/components/ApperIcon';
@@ -8,10 +8,13 @@ import {ErrorBoundary} from '@/components/ui/error-boundary';
 import {Button} from '@/components/ui/button';
 import {Sheet,SheetContent,SheetHeader,SheetTitle,SheetDescription,SheetTrigger} from '@/components/ui/sheet';
 import {Tooltip,TooltipContent,TooltipTrigger} from '@/components/ui/tooltip';
+import WorkspaceHome from '@/pages/WorkspaceHome';
 import './owner-responsive.css';
 
 export default function OwnerLayout() {
-  const {user,logout,homeRoute,navItems,navGroups,initials,displayName,counts} = useOwnerLayoutData();
+  const {user,logout,navItems,navGroups,initials,displayName,counts} = useOwnerLayoutData();
+  const {pathname} = useLocation();
+  const homeRoute = '/home';
   const [menuOpen,setMenuOpen] = useState(false);
   const groups = navGroups.length ? navGroups : [{label:null,items:navItems}];
   return <div className="responsive-workspace min-h-screen bg-background text-foreground md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
@@ -63,7 +66,7 @@ export default function OwnerLayout() {
         </div>
 
       </header>
-      <main className="min-w-0"><ErrorBoundary><Outlet/></ErrorBoundary></main>
+      <main className="min-w-0"><ErrorBoundary>{pathname==='/'?<WorkspaceHome/>:<Outlet/>}</ErrorBoundary></main>
     </div>
   </div>;
 }
