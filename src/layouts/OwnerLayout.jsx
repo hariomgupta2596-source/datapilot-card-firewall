@@ -31,7 +31,7 @@ export default function OwnerLayout() {
       </div>)}</nav>
       <div className="border-t border-sidebar-border p-3"><UserMenu user={user} initials={initials} displayName={displayName} logout={logout}/></div>
     </aside>
-    <div className="min-w-0">
+    <div className="flex min-h-screen min-w-0 flex-col">
       <header className="sticky top-0 z-[45] border-b border-border bg-background/95 md:hidden">
         <div className="flex h-[3.75rem] min-w-0 items-center justify-between gap-3 px-4">
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
@@ -66,7 +66,31 @@ export default function OwnerLayout() {
         </div>
 
       </header>
-      <main className="min-w-0"><ErrorBoundary>{pathname==='/'?<WorkspaceHome/>:<Outlet/>}</ErrorBoundary></main>
+      <main className="min-w-0 flex-1"><ErrorBoundary>{pathname==='/'?<WorkspaceHome/>:<Outlet/>}</ErrorBoundary></main>
+      <footer className="border-t border-border bg-card">
+        <div className="mx-auto max-w-[1500px] space-y-6 px-5 py-6 md:px-8">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="min-w-0 space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-primary">
+                <ApperIcon name={APP_CONFIG.icon} size={20}/>
+                <span className="break-words text-base font-heading font-semibold text-foreground">{APP_CONFIG.name}</span>
+              </div>
+              <p className="max-w-md break-words text-sm leading-relaxed text-muted-foreground">{APP_CONFIG.tagline}</p>
+            </div>
+            <nav aria-label="Footer navigation" className="min-w-0 space-y-2">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Explore the workspace</p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                {navItems.map(item=><li key={item.to}><Link to={item.to} className="inline-flex min-h-11 items-center rounded-sm text-sm text-muted-foreground transition-colors duration-(--transition-fast) hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:brightness-95">{item.label}</Link></li>)}
+                <li><Link to="/home#about" className="inline-flex min-h-11 items-center rounded-sm text-sm text-muted-foreground transition-colors duration-(--transition-fast) hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:brightness-95">About</Link></li>
+              </ul>
+            </nav>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-sm text-muted-foreground">
+            <p className="break-words">© {new Date().getFullYear()} {APP_CONFIG.name}</p>
+            <p>Analyst workspace</p>
+          </div>
+        </div>
+      </footer>
     </div>
   </div>;
 }

@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import ApperIcon from '@/components/ApperIcon';
 import { APP_CONFIG } from '@/config/app.config';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 
 export const route = { path: '/home', layout: 'owner', access: 'authenticated' };
 export const nav = { icon: 'House', label: 'Home', section: 'Workspace', order: 0 };
@@ -15,6 +17,12 @@ const destinations = [
 ];
 
 export default function WorkspaceHome() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash === '#about') document.getElementById('about')?.scrollIntoView({ block: 'start' });
+  }, [hash]);
+
   return (
     <div className="mx-auto max-w-[1500px] space-y-6 p-5 md:p-8">
       <Card className="overflow-hidden border-border bg-card shadow-md">
@@ -59,6 +67,37 @@ export default function WorkspaceHome() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-heading" className="scroll-mt-24">
+        <Card className="overflow-hidden border-border bg-card shadow-md">
+          <CardContent className="grid gap-6 p-4 lg:grid-cols-2">
+            <div className="min-w-0 space-y-4">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">About {APP_CONFIG.name}</p>
+              <h2 id="about-heading" className="text-base font-heading font-semibold">A clear path from data to insight</h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">{APP_CONFIG.name} brings your datasets, analyses, and reports together in one analyst workspace. Explore your overview, ask questions of your data, and return to your findings without switching between disconnected tools.</p>
+              <Separator />
+              <p className="text-sm leading-relaxed text-muted-foreground">Start with a dataset, explore it in Analyze, and review your findings in Reports. Your Dashboard keeps the workspace overview within reach.</p>
+              <Button asChild variant="outline" className="min-h-11 transition-transform duration-(--transition-fast) active:scale-[0.98] motion-reduce:transform-none">
+                <Link to="/datasets">Explore your datasets<ApperIcon name="ArrowRight" size={17} /></Link>
+              </Button>
+            </div>
+            <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-4">
+              <h3 className="text-sm font-medium">Your workflow, connected</h3>
+              <ol className="mt-4 divide-y divide-border">
+                {destinations.slice(1).map((destination, index) => (
+                  <li key={destination.to} className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-medium tabular-nums text-primary">{String(index + 1).padStart(2, '0')}</span>
+                    <div className="min-w-0 space-y-1">
+                      <h4 className="text-sm font-medium">{destination.label}</h4>
+                      <p className="break-words text-sm leading-relaxed text-muted-foreground">{destination.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </CardContent>
+        </Card>
       </section>
     </div>
   );
